@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>瑞穗美食旅遊指南</title>
+<meta name="claude:search" content="花蓮瑞穗旅遊美食指南，仿旅遊網站版型，有首頁大圖、星等篩選、示意地圖、美食卡片、地址營業時間與Google地圖導航，並介紹北回歸線、溫泉、奇美部落等歷史文化。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f9f8;--card:#fff;--text:#1f2d2b;--sub:#5f7370;--accent:#e8772e;--teal:#0f766e;--line:#dbe7e4;--map:#e6f0e0;--river:#a9d3e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121b1a;--card:#1b2827;--text:#e8f1ef;--sub:#9db3af;--accent:#f39a5b;--teal:#2dd4bf;--line:#2c3d3b;--map:#233322;--river:#27475a}}
+:root[data-theme="dark"]{--bg:#121b1a;--card:#1b2827;--text:#e8f1ef;--sub:#9db3af;--accent:#f39a5b;--teal:#2dd4bf;--line:#2c3d3b;--map:#233322;--river:#27475a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+a{color:inherit}
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#0e5e63 0%,#2f9a8f 45%,#f6c177 100%);overflow:hidden;padding-bottom:70px}
+.hero svg.bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;padding:14px 20px}
+.top b{font-size:1.1rem}.top div a{margin-left:18px;text-decoration:none;font-size:.95rem;opacity:.95}
+.hero .txt{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:36px 20px 20px}
+.hero small{letter-spacing:.2em;opacity:.9}
+.hero h1{margin:6px 0 10px;font-size:2.4rem;line-height:1.2}
+.hero p{margin:0 0 18px;max-width:520px;opacity:.95}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700}
+.stats{position:relative;z-index:3;max-width:900px;margin:-40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.stats b{display:block;font-size:1.5rem;color:var(--teal)}.stats span{font-size:.8rem;color:var(--sub)}
+main{max-width:1000px;margin:0 auto;padding:10px 16px 40px}
+.title{margin:34px 0 6px;font-size:1.5rem}.title+p{margin:0 0 12px;color:var(--sub)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 12px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 16px;border-radius:999px;font-size:.95rem;cursor:pointer}
+.filters button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.mapbox svg{width:100%;height:auto;display:block;border-radius:12px;max-height:560px}
+.mapbox small{display:block;color:var(--sub);font-size:.78rem;margin-top:6px}
+.pin{cursor:pointer}.pin text{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+.zone{font-size:12px;fill:var(--sub)}
+.lb{font-size:11px;font-weight:600;fill:var(--text);stroke:var(--map);stroke-width:3px;paint-order:stroke;cursor:pointer}
+.pop{position:relative;margin-top:10px}.pop .card{margin:0;border-color:var(--teal)}
+.pop .x{position:absolute;top:8px;right:10px;z-index:2;border:0;background:var(--bg);color:var(--text);width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer}
+.cult{background:var(--card);border:1px solid #8e6bb0;border-radius:14px;padding:14px 16px}.cult h3{margin:0 0 4px}.cult p{margin:0;color:var(--sub);font-size:.92rem}
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 10px;font-size:1.2rem}
+.sec span{color:var(--accent);letter-spacing:2px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 0 14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.card h3{margin:0 0 4px;font-size:1.08rem;padding:12px 16px 0}
+.card>p,.card>.meta,.card>.tag,.card>.nav2{margin-left:16px;margin-right:16px}
+.card>p{margin-top:0;margin-bottom:0;color:var(--sub);font-size:.92rem}
+.intro{background:linear-gradient(135deg,var(--teal),#2f9a8f);color:#fff;padding:12px 16px;font-size:.86rem}.intro b{display:block;margin-bottom:2px}
+.meta{margin-top:8px;font-size:.85rem;color:var(--sub)}.meta div{margin:2px 0}
+.tag{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--sub)}
+.card a.nav{display:inline-block;margin:8px 0 0 8px;font-size:.85rem;background:var(--accent);color:#fff;border-radius:999px;padding:3px 14px;text-decoration:none}
+footer{background:#0e3f43;color:#cfe3e0;text-align:center;font-size:.8rem;padding:24px 16px}
+@media(max-width:560px){.hero h1{font-size:1.9rem}.top div a{margin-left:12px}}
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="top"><b>🌿 瑞穗旅遊指南</b><div><a href="#map">地圖</a><a href="#food">美食</a></div></div>
+<div class="txt"><small>HUALIEN · RUISUI</small><h1>花蓮瑞穗<br>美食星等指南</h1><p>五顆星＝來瑞穗一定要吃；一顆星＝順路可嘗。牧場、小吃、咖啡與茶，一次看完。</p><a class="cta" href="#map">開始探索</a></div>
+<svg class="bg" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L0 90 L120 30 L230 95 L340 40 L470 105 L600 45 L720 100 L800 60 L800 150Z" fill="#0b4b4f" opacity=".55"/><path d="M0 150 L0 115 L160 70 L300 120 L450 75 L610 125 L800 85 L800 150Z" fill="#0e3f43"/></svg>
+</section>
+<div class="stats"><div><b id="n1">12</b><span>在地美食</span></div><div><b>5</b><span>星等分類</span></div><div><b id="n3">6</b><span>歷史文化景點</span></div></div>
+<main>
+<h2 class="title" id="map">美食地圖</h2><p>點店名或圖釘看店家資訊，◆ 是歷史文化景點。</p>
+<div class="filters" id="filters"></div>
+<div class="mapbox">
+<svg viewBox="0 0 400 420" id="map-svg" role="img" aria-label="瑞穗美食示意地圖"></svg>
+<div id="pop"></div>
+<small>示意圖（非實際比例），要實際導航請按卡片上的「Google 地圖導航」。</small>
+</div>
+<h2 class="title" id="food">星等美食清單</h2><p>依被推薦的頻率與特色整理，不是官方評分。</p>
+<div id="list"></div>
+</main>
+<footer>星等為網路推薦整理，並非官方評分。地址與營業時間可能異動，出發前請先確認。</footer>
+<script>
+const labels={5:"必吃・最熱門",4:"強力推薦",3:"值得一試",2:"順路可嘗",1:"有空再說"};
+const col={5:"#d9822b",4:"#c2562f",3:"#6a8f3f",2:"#4a7fa8",1:"#8a7a6a"};
+// x,y：示意地圖位置（北在上）
+const foods=[
+{s:5,n:"瑞穗牧場",d:"老字號牧場，鮮乳、鮮奶饅頭、鮮乳酪是招牌，還能餵牛看鴕鳥。",t:"乳製品",a:"花蓮縣瑞穗鄉舞鶴村6鄰157號",h:"每天 08:00–18:00",i:"位在瑞穗北邊的舞鶴一帶，是花東縱谷知名的休憩景點，草地開闊，可以餵牛、看動物，順路在台9線上很方便。",x:230,y:80},
+{s:5,n:"吉蒸牧場",d:"緊鄰秀姑巒溪，有鮮奶饅頭、65度C鮮乳、鮮奶酪，餐廳的鮮奶鍋也很受歡迎。",t:"乳製品",a:"花蓮縣瑞穗鄉中山路三段230號",h:"約 08:00–17:30（行前請確認）",i:"位在秀姑巒溪畔，靠近瑞穗車站，園區安靜、人潮較少，天氣好時能遠眺溪谷與山景，也有可愛的動物區。",x:290,y:215},
+{s:5,n:"瑞穗綠茶肉圓",d:"火車站前人氣小吃，外皮Q彈，以在地茶製作，搭配甜米漿醬，價格親民。",t:"小吃",a:"花蓮縣瑞穗鄉中正北路一段22號",h:"10:30–14:00、16:00–19:20",i:"店在瑞穗火車站前的中正北路上，是搭火車來瑞穗的旅客下車後最容易遇到的在地小吃。",k:"綠茶肉圓",x:188,y:200},
+{s:4,n:"老家後山菜",d:"在地人也愛的後山家常菜，樹子蒸石斑是人氣菜色，生意很好，建議先訂位。",t:"正餐",a:"花蓮縣瑞穗鄉瑞美村中興路25號",h:"11:00–13:45、17:00–20:00",i:"位在瑞美村，離市區有一小段距離，以後山家常菜聞名，用餐時段常客滿，開車或搭計程車前往較方便。",x:170,y:270},
+{s:4,n:"綠精靈瑞穗鮮奶鍋",d:"以在地吉蒸牧場鮮乳為湯底，搭配野菜，從火車站步行不到5分鐘。",t:"火鍋",a:"",h:"",i:"就在瑞穗火車站附近，步行不到5分鐘，適合下火車後直接用餐，停車也相對方便。",k:"綠精靈鮮奶鍋",x:205,y:185},
+{s:4,n:"涂媽媽肉粽",d:"瑞穗懶人包常見推薦的在地肉粽。",t:"小吃",a:"",h:"",i:"位在瑞穗市區，小鎮步行範圍內就能逛，可和火車站周邊的小吃一起安排。",x:165,y:238},
+{s:3,n:"舞鶴蜜香紅茶",d:"舞鶴台地的特色茶，帶蜜香與果香，是常見的伴手禮。",t:"飲品",a:"花蓮縣瑞穗鄉舞鶴村",h:"依各茶園而定",i:"舞鶴台地位在瑞穗北部，海拔較高、視野好，是花蓮有名的茶與咖啡產地，紅茶與咖啡常在這裡被推薦。",k:"蜜香紅茶",x:130,y:110},
+{s:3,n:"鶴岡文旦",d:"瑞穗知名水果，秋季盛產，多在產季前後販售。",t:"水果",a:"花蓮縣瑞穗鄉鶴岡村",h:"產季販售",i:"鶴岡是瑞穗鄉的聚落，以文旦聞名，秋季前後是產季，可在產地買到新鮮文旦。",x:90,y:150},
+{s:3,n:"築夢踏食手工蛋餅",d:"由瑞穗在地夫妻經營，手工蛋餅選用在地食材，色彩繽紛。",t:"早餐",a:"",h:"",i:"位在瑞穗鄉一帶，是返鄉創業的在地家庭經營的早餐店，適合當作瑞穗一日遊的早餐站。",k:"築夢蛋餅",x:215,y:225},
+{s:3,n:"富興鳳梨製品",d:"富興社區展售中心有鳳梨豆腐乳、醃鳳梨和新鮮鳳梨，不少可試吃。",t:"伴手禮",a:"花蓮縣瑞穗鄉富興社區",h:"請先電話確認",i:"富興社區位在瑞穗南邊、靠近富源，以鳳梨聞名，社區裡有展售中心，也有特色的曳引機小火車（需先預約）。",k:"富興鳳梨",x:240,y:360},
+{s:2,n:"舞鶴公主咖啡",d:"舞鶴一帶的咖啡店，適合在台地上慢慢喝一杯。",t:"飲品",a:"花蓮縣瑞穗鄉舞鶴村",h:"",i:"位在舞鶴台地，可以在山間悠閒喝咖啡，順便感受縱谷的鄉村風景。",k:"公主咖啡",x:165,y:95},
+{s:2,n:"Ba han han non 好茶咖啡工作室",d:"網路上有人推薦的茶與咖啡小店。",t:"飲品",a:"",h:"",i:"位在瑞穗市區一帶，是適合逛累時歇腳喝茶與咖啡的小店。",k:"好茶咖啡",x:215,y:165}
+];
+const emo={乳製品:"🥛",小吃:"🍢",正餐:"🍽️",火鍋:"🍲",飲品:"☕",水果:"🍊",早餐:"🥞",伴手禮:"🎁"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+let cur=0;
+foods.forEach((f,i)=>f.id="f"+i);
+function drawMap(){
+  const m=document.getElementById("map-svg");
+  let g=`<rect width="400" height="420" fill="var(--map)"/>
+  <path d="M330 0 C300 90 340 150 300 230 C270 290 330 340 300 420" stroke="var(--river)" stroke-width="22" fill="none"/>
+  <path d="M215 0 L215 420" stroke="var(--line)" stroke-width="5" stroke-dasharray="2 0"/>
+  <text x="228" y="410" class="zone">台9線</text><text x="318" y="30" class="zone">秀姑巒溪</text>
+  <text x="95" y="50" class="zone">舞鶴台地</text><text x="20" y="190" class="zone">鶴岡</text>
+  <text x="170" y="150" class="zone">瑞穗市區</text><text x="150" y="320" class="zone">瑞美</text><text x="215" y="395" class="zone">富興・富源</text>
+  <circle cx="198" cy="175" r="5" fill="var(--text)"/><text x="206" y="172" class="zone">🚉 火車站</text><path d="M0 130 L400 130" stroke="var(--sub)" stroke-width="1" stroke-dasharray="6 5"/>`;
+  foods.filter(f=>!cur||f.s===cur).forEach(f=>{
+    g+=`<g class="pin" onclick="go('${f.id}')"><circle cx="${f.x}" cy="${f.y}" r="11" fill="${col[f.s]}" stroke="#fff" stroke-width="2"/><text x="${f.x}" y="${f.y+4}">${f.s}</text></g><text class="lb" onclick="go('${f.id}')" x="${f.x+(f.x>=200?15:-15)}" y="${f.y+4}" text-anchor="${f.x>=200?'start':'end'}">${esc(f.k||f.n.slice(0,6))}</text>`;
+  });
+  culture.forEach((c,i)=>{const L=c.x>320?-1:1;g+=`<g class="pin" onclick="showCult(${i})"><rect x="${c.x-8}" y="${c.y-8}" width="16" height="16" transform="rotate(45 ${c.x} ${c.y})" fill="#8e6bb0" stroke="#fff" stroke-width="2"/></g><text class="lb" onclick="showCult(${i})" x="${c.x+L*14}" y="${c.y+4}" text-anchor="${L>0?'start':'end'}" style="fill:#8e6bb0">${c.k}</text>`});
+  m.innerHTML=g;
+}
+const culture=[
+{k:"北回歸線",x:240,y:130,n:"北回歸線標誌（舞鶴）",i:"北回歸線穿過舞鶴一帶，立有標誌，是熱帶與亞熱帶的分界，也是來瑞穗常拍照打卡的地點。"},
+{k:"地名由來",x:118,y:160,n:"瑞穗的地名與族群",i:"瑞穗舊稱水尾，日治時期改稱瑞穗，有稻穗豐收的吉祥之意。今日瑞穗是阿美族、客家與閩南等族群共同生活的地方。"},
+{k:"泛舟",x:332,y:150,n:"秀姑巒溪泛舟",i:"秀姑巒溪是花東縱谷最知名的河流之一，瑞穗一帶是泛舟活動的主要起點，沿途可欣賞河谷與岩壁風景。"},
+{k:"瑞穗溫泉",x:240,y:300,n:"瑞穗溫泉",i:"泉水帶鐵質、呈黃褐色，以黃金泉與美人湯聞名，是瑞穗除了牧場之外的另一個代表。"},
+{k:"奇美部落",x:350,y:330,n:"奇美部落與阿美族文化",i:"奇美是阿美族的傳統部落，保有豐年祭與編織等文化，瑞穗鄉的原住民以阿美族為主。"},
+{k:"富源賞蝶",x:300,y:395,n:"富源蝴蝶谷",i:"富源一帶有蝴蝶谷，春夏常可看到成群蝴蝶，是花蓮知名的賞蝶景點。"}
+];
+function showPop(h){const p=document.getElementById("pop");p.innerHTML='<div class="pop"><button class="x" onclick="closePop()" aria-label="關閉">✕</button>'+h+'</div>';p.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function closePop(){document.getElementById("pop").innerHTML=""}
+function showCult(i){const c=culture[i];showPop(`<div class="cult"><h3>◆ ${c.n}</h3><p>${c.i}</p></div>`)}
+function go(id){const e=document.getElementById(id);if(!e)return;const c=e.cloneNode(true);c.removeAttribute("id");showPop(c.outerHTML)}
+function render(){
+  const f=document.getElementById("filters");f.innerHTML="";
+  [["全部",0],...[5,4,3,2,1].map(n=>[n+"★",n])].forEach(([t,v])=>{
+    const b=document.createElement("button");b.textContent=t;if(cur===v)b.className="on";
+    b.onclick=()=>{cur=v;render()};f.appendChild(b);
+  });
+  drawMap();
+  const l=document.getElementById("list");l.innerHTML="";
+  [5,4,3,2,1].filter(n=>!cur||cur===n).forEach(n=>{
+    const items=foods.filter(x=>x.s===n);if(!items.length)return;
+    l.innerHTML+=`<h2 class="sec"><span>${stars(n)}</span>${labels[n]}</h2><div class="grid">`+items.map(x=>{
+      const q=encodeURIComponent(x.a?x.a+" "+x.n:"花蓮瑞穗 "+x.n);
+      return `<div class="card" id="${x.id}"><div class="intro">${emo[x.t]||"🍴"} <b>地點小認識</b><br>${esc(x.i||"")}</div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="meta"><div>📍 地址：${x.a?esc(x.a):"請以 Google 地圖搜尋"}</div><div>🕒 營業時間：${x.h?esc(x.h):"待補充"}</div></div><span class="tag">${x.t}</span><a class="nav" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google 地圖導航</a><a class="nav" style="background:var(--sub)" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('瑞穗 '+x.n)}" target="_blank" rel="noopener">看照片</a></div>`}).join("")+"</div>";
+  });
+}
+render();
+document.getElementById("n1").textContent=foods.length;document.getElementById("n3").textContent=culture.length;
+</script>
+</body>
+</html>
